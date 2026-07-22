@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <title>Мой ритм</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><p>личное пространство</p><h1>Мой ритм</h1></div></div>
+      <div class="backup-actions"><button class="button secondary" id="exportBtn">Сохранить копию</button><label class="button secondary">Загрузить копию<input id="importInput" type="file" accept="application/json" hidden /></label></div>
+    </header>
+
+    <nav class="tabs" aria-label="Разделы"><button class="tab active" data-tab="today">Сегодня</button><button class="tab" data-tab="closing">Завершение дня</button><button class="tab" data-tab="history">История</button></nav>
+
+    <section id="today" class="panel active">
+      <div class="hero">
+        <div><p id="todayDate" class="eyebrow"></p><h2>Достаточно сделать то, что действительно важно.</h2></div>
+        <div class="progress-card"><div class="progress-label"><span>Ритм дня</span><strong id="progressText">0 из 0</strong></div><div class="progress-track"><span id="progressBar"></span></div><p id="progressPercent">0% с заботой о себе</p></div>
+      </div>
+      <div class="section-intro"><div><p class="eyebrow">ваш список</p><h2>Сегодняшние шаги</h2></div><button class="button primary" id="addTaskBtn">+ Новая задача</button></div>
+      <div id="taskSections" class="task-sections"></div>
+    </section>
+
+    <section id="closing" class="panel">
+      <div class="closing-head"><p class="eyebrow">мягкое завершение</p><h2>Как прошёл ваш день?</h2><p>Без оценок и обязанностей — просто несколько слов для себя.</p></div>
+      <form id="reflectionForm" class="reflection-card">
+        <label>За что я благодарна сегодня?<textarea name="gratitude" placeholder="Даже за самую маленькую вещь…"></textarea></label>
+        <label>Маленькая победа дня<textarea name="win" placeholder="Что у меня получилось?"></textarea></label>
+        <label>Что я хочу отпустить?<textarea name="release" placeholder="Можно оставить это здесь."></textarea></label>
+        <label>Задачи на завтра <span class="hint">каждая — с новой строки</span><textarea name="tomorrow" placeholder="Например: купить продукты&#10;позвонить маме"></textarea></label>
+        <fieldset><legend>Моё настроение</legend><div class="moods"><label><input type="radio" name="mood" value="Спокойное" /> <span>Спокойное</span></label><label><input type="radio" name="mood" value="Хорошее" /> <span>Хорошее</span></label><label><input type="radio" name="mood" value="Обычное" /> <span>Обычное</span></label><label><input type="radio" name="mood" value="Непростое" /> <span>Непростое</span></label></div></fieldset>
+        <button class="button primary" type="submit">Сохранить завершение дня</button>
+      </form>
+    </section>
+
+    <section id="history" class="panel"><div class="closing-head"><p class="eyebrow">сохранённое</p><h2>История дней</h2><p>Ваши записи остаются только в этом браузере.</p></div><div id="historyList" class="history-list"></div></section>
+  </main>
+
+  <dialog id="taskDialog"><form id="taskForm" method="dialog"><div class="dialog-head"><h2 id="dialogTitle">Новая задача</h2><button class="icon-btn" value="cancel" aria-label="Закрыть">×</button></div><input name="title" required maxlength="120" placeholder="Что хотите сделать?" autofocus /><select name="section"><option>Утро</option><option>Работа</option><option>Вечер</option><option>Моё время</option><option>Завтра</option></select><textarea name="note" placeholder="Заметка (необязательно)"></textarea><div class="dialog-actions"><button class="button secondary" value="cancel">Отмена</button><button class="button primary" id="saveTaskBtn" value="default">Сохранить</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
